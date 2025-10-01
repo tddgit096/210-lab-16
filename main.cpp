@@ -4,7 +4,7 @@
 #include <vector>
 using namespace std;
 
-int SIZE = 10;
+int SIZE = 3;
 
 class Color{
 //properties
@@ -15,10 +15,10 @@ class Color{
     public:
 //constructors
 //Default Constructor
-    Color(){r=0;b=0;g=0;} //all values set to zero
+    Color(){setR(0);setB(0);setG(0);} //all values set to zero
 //Partial Constructor
     Color(int r){setR(r);}
-    Color(int r, int b){setR(r);setG(r);}
+    Color(int r, int g){setR(r);setG(g);}
 //Parameter Constructor
     Color(int r, int b, int g){setR(r);setB(b);setG(g);}
 
@@ -50,14 +50,13 @@ class Color{
 int main(){
     srand(time(nullptr));
     //array of Color Objects
-    Color *colors[SIZE];
-    for(int i=0;i<SIZE;i++){
-        Color *C = new Color(rand()%256,rand()%256,rand()%256); //populate w/ rand values
-        colors[i]=C;
+    Color colors[SIZE];
+
+    colors[0] = Color(rand()%256,rand()%256,rand()%256); //parameter constructor call
+    colors[1] = Color(); //default constructor call
+    colors[2] = Color(rand()%256,rand()%256); //partial constructor call
+    for(Color C : colors){
+        C.print();
     }
-    for(Color *C : colors){
-        C->print();
-    }
-    delete[] colors;
     return 0;
 }
