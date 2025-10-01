@@ -13,9 +13,16 @@ class Color{
     int b;
 
     public:
-//constructor
+//constructors
+//Default Constructor
+    Color(){r=0;b=0;g=0;} //all values set to zero
+//Partial Constructor
+    Color(int r){setR(r);}
+    Color(int r, int b){setR(r);setG(r);}
+//Parameter Constructor
     Color(int r, int b, int g){setR(r);setB(b);setG(g);}
-    //a function to clamp the incoming values to range 0-255
+
+//a function to clamp the incoming values to range 0-255
     int valueClamp(int n){
         if(n>255) //upper bound.
             return 255;
